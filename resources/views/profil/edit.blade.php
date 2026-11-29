@@ -1,6 +1,6 @@
 @extends(Auth::user()->role === 'petugas' ? 'layouts.petugas' : 'layouts.app')
 
-@section('title', 'Profil Saya - FindIT UNEJ')
+@section('title', 'Profil Saya')
 @section('header', 'Profil Saya')
 
 @section('content')
