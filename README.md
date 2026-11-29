@@ -331,7 +331,13 @@ Seeder juga akan menyalin aset foto dari direktori `public/seed-barang/` ke `sto
 
 ### 6. Jalankan Server
 
-Setelah seluruh proses instalasi selesai, jalankan server pengembangan Laravel:
+Setelah seluruh proses instalasi selesai (termasuk `npm install`), kompilasi aset frontend terlebih dahulu:
+
+```bash
+npm run build
+```
+
+Kemudian jalankan server pengembangan Laravel:
 
 ```bash
 php artisan serve
@@ -340,10 +346,10 @@ php artisan serve
 Buka browser dan akses alamat berikut:
 
 ```text
-http://127.0.0.1:8000
+[http://127.0.0.1:8000](http://127.0.0.1:8000)
 ```
 
-**Catatan:** Tailwind CSS dan HTMX dimuat melalui CDN sehingga aplikasi tidak mewajibkan perintah `npm run dev` untuk menjalankan tampilan antarmuka.
+**Catatan:** Tailwind CSS dikompilasi menggunakan Vite, sedangkan HTMX dimuat melalui CDN. Jika sedang dalam tahap pengembangan dan ingin perubahan tampilan otomatis termuat tanpa menjalankan `npm run build` berulang kali, jalankan `npm run dev` di terminal terpisah bersamaan dengan `php artisan serve`.
 
 ---
 
