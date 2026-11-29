@@ -43,8 +43,8 @@
                         <label for="no_hp" class="mb-1.5 block text-sm font-medium text-ink">
                             Nomor WhatsApp / HP
                         </label>
-                        <input type="text" id="no_hp" name="no_hp" value="{{ old('no_hp', $user->no_hp) }}"
-                            required
+                        <input type="tel" id="no_hp" name="no_hp" value="{{ old('no_hp', $user->no_hp) }}"
+                            required inputmode="numeric" autocomplete="tel"
                             class="w-full rounded-xl border border-[#d7dde7] bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition-colors duration-150 focus:border-ink-navy focus:ring-4 focus:ring-ink-navy/10 disabled:cursor-not-allowed disabled:bg-[#f3f5f8] disabled:text-[#6b7585] tabular-nums">
                     </div>
                 </div>
@@ -52,6 +52,7 @@
                 <div>
                     <label for="nama" class="mb-1.5 block text-sm font-medium text-ink">Nama lengkap</label>
                     <input type="text" id="nama" name="nama" value="{{ old('nama', $user->nama) }}" required
+                        autocomplete="name"
                         class="w-full rounded-xl border border-[#d7dde7] bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition-colors duration-150 focus:border-ink-navy focus:ring-4 focus:ring-ink-navy/10 disabled:cursor-not-allowed disabled:bg-[#f3f5f8] disabled:text-[#6b7585]">
                 </div>
 
@@ -62,7 +63,8 @@
                     <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div>
                             <label for="password" class="mb-1.5 block text-sm font-medium text-ink">Password baru</label>
-                            <input type="password" id="password" name="password" placeholder="Minimal 6 karakter"
+                            <input type="password" id="password" name="password" autocomplete="new-password"
+                                placeholder="Minimal 6 karakter"
                                 class="w-full rounded-xl border border-[#d7dde7] bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition-colors duration-150 focus:border-ink-navy focus:ring-4 focus:ring-ink-navy/10 disabled:cursor-not-allowed disabled:bg-[#f3f5f8] disabled:text-[#6b7585]">
                         </div>
                         <div>
@@ -70,7 +72,7 @@
                                 Konfirmasi password baru
                             </label>
                             <input type="password" id="password_confirmation" name="password_confirmation"
-                                placeholder="Ulangi password baru"
+                                autocomplete="new-password" placeholder="Ulangi password baru"
                                 class="w-full rounded-xl border border-[#d7dde7] bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition-colors duration-150 focus:border-ink-navy focus:ring-4 focus:ring-ink-navy/10 disabled:cursor-not-allowed disabled:bg-[#f3f5f8] disabled:text-[#6b7585]">
                         </div>
                     </div>

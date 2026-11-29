@@ -34,9 +34,9 @@ class AuthController extends Controller
                 $request->session()->invalidate();
                 $request->session()->regenerateToken();
 
-                return back()->withErrors([
-                    'identifier' => 'Akun Anda telah dinonaktifkan oleh petugas.',
-                ])->onlyInput('identifier');
+                return back()
+                    ->with('error', 'Akun Anda telah dinonaktifkan oleh petugas.')
+                    ->onlyInput('identifier');
             }
 
             if (Auth::user()->role === 'petugas') {
@@ -46,9 +46,9 @@ class AuthController extends Controller
             return redirect()->intended(route('home'));
         }
 
-        return back()->withErrors([
-            'identifier' => 'NIM/Email atau password salah.',
-        ])->onlyInput('identifier');
+        return back()
+            ->with('error', 'NIM/Email dan kata sandi tidak cocok.')
+            ->onlyInput('identifier');
     }
 
     public function showRegister()
@@ -60,9 +60,20 @@ class AuthController extends Controller
     {
         $validated = $request->validate([
             'nama' => ['required', 'string', 'max:255'],
-            'nim' => ['required', 'string', 'max:20', 'unique:pengguna,nim'],
-            'no_hp' => ['required', 'string', 'max:20'],
+            'nim' => ['required', 'digits_between:12,20', 'unique:pengguna,nim'],
+            'no_hp' => ['required', 'digits_between:10,15', 'regex:/^(08|628)[0-9]+$/'],
             'password' => ['required', 'string', 'min:6', 'confirmed'],
+        ], [
+            'nama.required' => 'Nama lengkap wajib diisi.',
+            'nim.required' => 'NIM wajib diisi.',
+            'nim.digits_between' => 'NIM harus terdiri dari 12 sampai 20 digit angka.',
+            'nim.unique' => 'NIM sudah terdaftar.',
+            'no_hp.required' => 'Nomor WhatsApp wajib diisi.',
+            'no_hp.digits_between' => 'Nomor WhatsApp harus terdiri dari 10 sampai 15 digit angka.',
+            'no_hp.regex' => 'Format nomor WhatsApp harus diawali 08 atau 628.',
+            'password.required' => 'Kata sandi wajib diisi.',
+            'password.min' => 'Kata sandi minimal 6 karakter.',
+            'password.confirmed' => 'Konfirmasi kata sandi tidak cocok.',
         ]);
 
         $user = User::create([

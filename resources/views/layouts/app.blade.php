@@ -18,9 +18,11 @@
     <x-navbar />
 
     <main class="flex-1 pt-17">
-        <div class="mx-auto w-full max-w-290 px-4 sm:px-6 lg:px-8">
-            <x-alert />
-        </div>
+        @if (session('success') || session('error') || $errors->any())
+            <div class="mx-auto w-full max-w-290 px-4 pt-5 sm:px-6 lg:px-8">
+                <x-alert />
+            </div>
+        @endif
         @yield('content')
     </main>
 

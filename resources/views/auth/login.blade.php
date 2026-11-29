@@ -20,12 +20,13 @@
                     <div>
                         <label for="identifier" class="mb-1.5 block text-sm font-medium text-ink">NIM / Email</label>
                         <input type="text" id="identifier" name="identifier" value="{{ old('identifier') }}" required
-                            autofocus placeholder="Contoh: 252410101010"
+                            autofocus autocomplete="username" autocapitalize="none" placeholder="Contoh: 252410101010"
                             class="w-full rounded-xl border border-[#d7dde7] bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition-colors duration-150 focus:border-ink-navy focus:ring-4 focus:ring-ink-navy/10 disabled:cursor-not-allowed disabled:bg-[#f3f5f8] disabled:text-[#6b7585]">
                     </div>
                     <div>
                         <label for="password" class="mb-1.5 block text-sm font-medium text-ink">Kata Sandi</label>
-                        <input type="password" id="password" name="password" required placeholder="Masukkan password"
+                        <input type="password" id="password" name="password" required autocomplete="current-password"
+                            placeholder="Masukkan password"
                             class="w-full rounded-xl border border-[#d7dde7] bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition-colors duration-150 focus:border-ink-navy focus:ring-4 focus:ring-ink-navy/10 disabled:cursor-not-allowed disabled:bg-[#f3f5f8] disabled:text-[#6b7585]">
                     </div>
                     <label class="flex items-center gap-2 text-sm text-[#3d4b60]">
