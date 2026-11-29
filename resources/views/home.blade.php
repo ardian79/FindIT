@@ -283,7 +283,7 @@
                                                 </span>
                                             </div>
                                             <div class="flex min-w-0 flex-1 flex-col p-4 lg:p-5">
-                                                <h3 class="wrap-break-words text-base font-semibold text-ink">
+                                                <h3 class="wrap-break-word text-base font-semibold text-ink">
                                                     {{ $item->nama_barang }}</h3>
                                                 <div class="mt-2 space-y-1 text-xs text-ink-muted">
                                                     <p class="truncate">
@@ -299,7 +299,7 @@
                                                     @endif
                                                 </div>
                                                 <p
-                                                    class="mt-3 line-clamp-2 flex-1 wrap-break-words text-sm leading-6 text-[#3d4b60]">
+                                                    class="mt-3 line-clamp-2 flex-1 wrap-break-word text-sm leading-6 text-[#3d4b60]">
                                                     {{ $item->deskripsi }}</p>
                                                 <button type="button"
                                                     popovertarget="modal-{{ $activeTab }}-{{ $item->id }}"
@@ -362,7 +362,7 @@
                                                 {{ $item->kategori?->nama_kategori ?? 'Umum' }}
                                             </span>
                                             <h3 id="modal-{{ $activeTab }}-{{ $item->id }}-title"
-                                                class="mt-0.5 wrap-break-words text-lg font-semibold text-ink">
+                                                class="mt-0.5 wrap-break-word text-lg font-semibold text-ink">
                                                 {{ $item->nama_barang }}
                                             </h3>
                                         </div>
@@ -395,7 +395,7 @@
                                                 <span class="block text-xs text-ink-muted">
                                                     {{ $isHilang ? 'Perkiraan lokasi hilang' : 'Lokasi ditemukan' }}
                                                 </span>
-                                                <span class="wrap-break-words font-medium text-ink">
+                                                <span class="wrap-break-word font-medium text-ink">
                                                     {{ $isHilang ? $item->lokasi_hilang : $item->lokasi_ditemukan }}
                                                 </span>
                                             </div>
@@ -412,7 +412,7 @@
                                                     {{ $isHilang ? 'Pelapor' : 'Lokasi penyimpanan' }}
                                                 </span>
                                                 <span
-                                                    class="wrap-break-words font-medium {{ $isHilang ? 'text-ink' : 'text-ink-navy' }}">
+                                                    class="wrap-break-word font-medium {{ $isHilang ? 'text-ink' : 'text-ink-navy' }}">
                                                     {{ $isHilang ? $item->pengguna?->nama ?? '-' : 'Pos Keamanan Universitas Jember' }}
                                                 </span>
                                             </div>
@@ -422,7 +422,7 @@
                                             <h4 class="text-xs font-medium text-ink-muted">
                                                 {{ $isHilang ? 'Deskripsi dan ciri-ciri' : 'Deskripsi barang' }}
                                             </h4>
-                                            <p class="mt-1.5 wrap-break-words text-sm leading-7 text-[#3d4b60]">
+                                            <p class="mt-1.5 wrap-break-word text-sm leading-7 text-[#3d4b60]">
                                                 {!! nl2br(e(trim($item->deskripsi))) !!}
                                             </p>
                                         </div>
