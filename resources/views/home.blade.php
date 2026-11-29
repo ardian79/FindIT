@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'FindIT - Lost & Found Universitas Jember')
+@section('title', 'FindIT')
 
 @section('content')
     <section id="beranda"
@@ -29,9 +29,9 @@
                     </svg>
                     Cari Barang
                 </a>
-                <a href="{{ auth()->check() && auth()->user()->role !== 'mahasiswa' ? route('petugas.dashboard') : (auth()->check() ? route('mahasiswa.laporan.index') : route('login')) }}"
+                <a href="{{ $isPetugas ? route('petugas.dashboard') : $laporUrl }}"
                     class="inline-flex items-center justify-center gap-2 rounded-full border border-transparent bg-white px-6 py-3 text-sm font-semibold leading-tight text-ink-navy transition duration-150 hover:-translate-y-0.5 hover:bg-[#f4f6f8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 active:translate-y-0 active:scale-[0.98]">
-                    {{ auth()->check() && auth()->user()->role !== 'mahasiswa' ? 'Buka Panel Petugas' : 'Laporkan Kehilangan' }}
+                    {{ $isPetugas ? 'Buka Panel Petugas' : 'Laporkan Kehilangan' }}
                 </a>
             </div>
         </div>
@@ -189,23 +189,19 @@
                     <div
                         class="fi-reveal-scale relative z-20 rounded-2xl border border-[#e7ebf2] bg-white p-4 shadow-card sm:p-5">
                         <div id="catalog-tabs" class="relative mx-auto flex max-w-lg rounded-full bg-[#f3f5f8] p-1"
-                            data-active-tab="{{ $tab === 'hilang' ? 'hilang' : 'temuan' }}">
+                            data-active-tab="{{ $activeTab }}">
                             <span id="catalog-tab-indicator" aria-hidden="true"
-                                class="pointer-events-none absolute top-1 {{ $tab === 'hilang' ? 'left-1/2' : 'left-1' }} h-[calc(100%-8px)] w-[calc(50%-4px)] rounded-full bg-ink-navy transition-[left] duration-150 ease-[cubic-bezier(.22,1,.36,1)]"></span>
-                            <a href="{{ route('home', [...request()->except(['page_temuan', 'page_hilang']), 'tab' => 'temuan']) }}"
-                                hx-get="{{ route('home', [...request()->except(['page_temuan', 'page_hilang']), 'tab' => 'temuan']) }}"
-                                hx-target="#catalog-content" hx-select="#catalog-content-body"
-                                hx-swap="innerHTML show:none focus-scroll:false" hx-push-url="true"
-                                data-catalog-tab="temuan"
-                                class="relative z-1 flex-1 rounded-full px-4 py-2 text-center text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-navy/40 {{ $tab === 'hilang' ? 'text-ink-navy' : 'text-white' }}">
+                                class="pointer-events-none absolute top-1 {{ $isHilang ? 'left-1/2' : 'left-1' }} h-[calc(100%-8px)] w-[calc(50%-4px)] rounded-full bg-ink-navy transition-[left] duration-150 ease-[cubic-bezier(.22,1,.36,1)]"></span>
+                            <a href="{{ $temuanUrl }}" hx-get="{{ $temuanUrl }}" hx-target="#catalog-content"
+                                hx-select="#catalog-content-body" hx-swap="innerHTML show:none focus-scroll:false"
+                                hx-push-url="true" data-catalog-tab="temuan"
+                                class="relative z-1 flex-1 rounded-full px-4 py-2 text-center text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-navy/40 {{ $isHilang ? 'text-ink-navy' : 'text-white' }}">
                                 Barang Temuan
                             </a>
-                            <a href="{{ route('home', [...request()->except(['page_temuan', 'page_hilang']), 'tab' => 'hilang']) }}"
-                                hx-get="{{ route('home', [...request()->except(['page_temuan', 'page_hilang']), 'tab' => 'hilang']) }}"
-                                hx-target="#catalog-content" hx-select="#catalog-content-body"
-                                hx-swap="innerHTML show:none focus-scroll:false" hx-push-url="true"
-                                data-catalog-tab="hilang"
-                                class="relative z-1 flex-1 rounded-full px-4 py-2 text-center text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-navy/40 {{ $tab === 'hilang' ? 'text-white' : 'text-ink-navy' }}">
+                            <a href="{{ $hilangUrl }}" hx-get="{{ $hilangUrl }}" hx-target="#catalog-content"
+                                hx-select="#catalog-content-body" hx-swap="innerHTML show:none focus-scroll:false"
+                                hx-push-url="true" data-catalog-tab="hilang"
+                                class="relative z-1 flex-1 rounded-full px-4 py-2 text-center text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-navy/40 {{ $isHilang ? 'text-white' : 'text-ink-navy' }}">
                                 Barang Hilang
                             </a>
                         </div>
@@ -214,7 +210,7 @@
                             hx-target="#catalog-content" hx-select="#catalog-content-body"
                             hx-swap="innerHTML show:none focus-scroll:false" hx-push-url="true"
                             class="mt-4 flex flex-col gap-3 lg:flex-row">
-                            <input type="hidden" name="tab" value="{{ $tab === 'hilang' ? 'hilang' : 'temuan' }}">
+                            <input type="hidden" name="tab" value="{{ $activeTab }}">
                             <div class="relative flex-1">
                                 <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
                                     fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"
@@ -240,10 +236,9 @@
                             <button type="submit"
                                 class="inline-flex h-10.5 items-center justify-center gap-2 rounded-xl border border-transparent bg-brand px-5 py-2.5 text-sm font-medium leading-tight text-white transition duration-150 hover:-translate-y-0.5 hover:bg-brand-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 active:translate-y-0 active:scale-[0.98]">Cari</button>
                             @if (request()->filled('search') || request()->filled('kategori_id'))
-                                <a href="{{ route('home', ['tab' => $tab === 'hilang' ? 'hilang' : 'temuan']) }}"
-                                    hx-get="{{ route('home', ['tab' => $tab === 'hilang' ? 'hilang' : 'temuan']) }}"
-                                    hx-target="#catalog-content" hx-select="#catalog-content-body"
-                                    hx-swap="innerHTML show:none focus-scroll:false" hx-push-url="true"
+                                <a href="{{ $resetUrl }}" hx-get="{{ $resetUrl }}" hx-target="#catalog-content"
+                                    hx-select="#catalog-content-body" hx-swap="innerHTML show:none focus-scroll:false"
+                                    hx-push-url="true"
                                     class="inline-flex h-10.5 items-center justify-center gap-2 rounded-xl border border-[#d7dde7] bg-white px-5 py-2.5 text-sm font-medium leading-tight text-ink transition duration-150 hover:-translate-y-0.5 hover:border-ink-navy hover:bg-[#f7f8fb] hover:text-ink-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-navy/30 focus-visible:ring-offset-2 active:translate-y-0 active:scale-[0.98]">Reset</a>
                             @endif
                         </form>
@@ -252,24 +247,19 @@
                     <div id="catalog-results" class="min-h-120 scroll-mt-24"
                         hx-on::after-swap="if (event.detail.requestConfig?.elt?.tagName === 'A' && this.getBoundingClientRect().top < 96) this.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })">
                         <div id="catalog-results-body">
-
-                            @if (
-                                (($tab === 'hilang' ? $laporanKehilangan : $barangTemuan) instanceof \Illuminate\Pagination\AbstractPaginator
-                                    ? ($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->getCollection()
-                                    : collect($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->take(3)
-                                )->isEmpty())
+                            @if ($items->isEmpty())
                                 <div
                                     class="mt-6 rounded-2xl border border-dashed border-[#d7dde7] bg-white p-14 text-center">
                                     <h3 class="text-base font-semibold text-ink">
-                                        {{ $tab === 'hilang' ? 'Belum ada laporan barang hilang yang sesuai' : 'Belum ada barang temuan yang sesuai' }}
+                                        {{ $isHilang ? 'Belum ada laporan barang hilang yang sesuai' : 'Belum ada barang temuan yang sesuai' }}
                                     </h3>
                                     <p class="mt-1 text-sm text-ink-muted">
-                                        {{ $tab === 'hilang' ? 'Semua laporan kehilangan yang sedang dicari akan tampil di sini.' : 'Coba ubah kata kunci pencarian atau periksa kembali nanti.' }}
+                                        {{ $isHilang ? 'Semua laporan kehilangan yang sedang dicari akan tampil di sini.' : 'Coba ubah kata kunci pencarian atau periksa kembali nanti.' }}
                                     </p>
                                 </div>
                             @else
                                 <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
-                                    @foreach (($tab === 'hilang' ? $laporanKehilangan : $barangTemuan) instanceof \Illuminate\Pagination\AbstractPaginator ? ($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->getCollection() : collect($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->take(3) as $item)
+                                    @foreach ($items as $item)
                                         <article
                                             class="group flex flex-col overflow-hidden rounded-2xl border border-[#e7ebf2] bg-white transition duration-200 hover:-translate-y-1 hover:border-[#cfd6e2] hover:shadow-card">
                                             <div
@@ -286,21 +276,21 @@
                                                     {{ $item->kategori?->nama_kategori ?? 'Umum' }}
                                                 </span>
                                                 <span
-                                                    class="absolute right-3 top-3 rounded-lg px-2.5 py-1 text-xs font-medium {{ $tab === 'hilang' ? 'bg-brand-soft text-brand-dark' : 'bg-ink-navy text-white' }}">
-                                                    {{ $tab === 'hilang' ? 'Dicari' : 'Tersedia' }}
+                                                    class="absolute right-3 top-3 rounded-lg px-2.5 py-1 text-xs font-medium {{ $isHilang ? 'bg-brand-soft text-brand-dark' : 'bg-ink-navy text-white' }}">
+                                                    {{ $isHilang ? 'Dicari' : 'Tersedia' }}
                                                 </span>
                                             </div>
                                             <div class="flex flex-1 flex-col p-5">
                                                 <h3 class="text-base font-semibold text-ink">{{ $item->nama_barang }}</h3>
                                                 <div class="mt-2 space-y-1 text-xs text-ink-muted">
                                                     <p class="truncate">
-                                                        {{ $tab === 'hilang' ? $item->lokasi_hilang : $item->lokasi_ditemukan }}
+                                                        {{ $isHilang ? $item->lokasi_hilang : $item->lokasi_ditemukan }}
                                                     </p>
                                                     <p class="tabular-nums">
-                                                        {{ $tab === 'hilang' ? 'Hilang' : 'Ditemukan' }}
-                                                        {{ ($tab === 'hilang' ? $item->tanggal_hilang : $item->tanggal_ditemukan)->format('d M Y') }}
+                                                        {{ $isHilang ? 'Hilang' : 'Ditemukan' }}
+                                                        {{ ($isHilang ? $item->tanggal_hilang : $item->tanggal_ditemukan)->format('d M Y') }}
                                                     </p>
-                                                    @if ($tab === 'hilang')
+                                                    @if ($isHilang)
                                                         <p class="truncate">Pelapor: {{ $item->pengguna?->nama ?? '-' }}
                                                         </p>
                                                     @endif
@@ -308,8 +298,8 @@
                                                 <p class="mt-3 line-clamp-2 flex-1 text-sm leading-6 text-[#3d4b60]">
                                                     {{ $item->deskripsi }}</p>
                                                 <button type="button"
-                                                    popovertarget="modal-{{ $tab === 'hilang' ? 'hilang' : 'temuan' }}-{{ $item->id }}"
-                                                    class="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl border px-5 py-2.5 text-sm font-medium leading-tight transition duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 active:translate-y-0 active:scale-[0.98] {{ $tab === 'hilang' ? 'border-[#d7dde7] bg-white text-ink hover:border-ink-navy hover:bg-[#f7f8fb] hover:text-ink-navy focus-visible:ring-ink-navy/30' : 'border-transparent bg-ink-navy text-white hover:bg-ink-deep focus-visible:ring-ink-navy' }}">
+                                                    popovertarget="modal-{{ $activeTab }}-{{ $item->id }}"
+                                                    class="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl border px-5 py-2.5 text-sm font-medium leading-tight transition duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 active:translate-y-0 active:scale-[0.98] {{ $isHilang ? 'border-[#d7dde7] bg-white text-ink hover:border-ink-navy hover:bg-[#f7f8fb] hover:text-ink-navy focus-visible:ring-ink-navy/30' : 'border-transparent bg-ink-navy text-white hover:bg-ink-deep focus-visible:ring-ink-navy' }}">
                                                     Lihat Detail
                                                 </button>
                                             </div>
@@ -317,80 +307,39 @@
                                     @endforeach
                                 </div>
 
-                                @if (($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->lastPage() > 1)
-                                    <nav aria-label="Navigasi halaman barang {{ $tab === 'hilang' ? 'hilang' : 'temuan' }}"
+                                @if ($lastPage > 1)
+                                    <nav aria-label="Navigasi halaman barang {{ $activeTab }}"
                                         hx-target="#catalog-results" hx-select="#catalog-results-body"
                                         hx-swap="innerHTML show:none focus-scroll:false" hx-push-url="true"
                                         class="mt-8 flex flex-wrap items-center justify-center gap-2">
-
-                                        @if (($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->currentPage() > 1)
-                                            <a href="{{ route('home', [
-                                                ...request()->except(($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->getPageName()),
-                                                'tab' => $tab === 'hilang' ? 'hilang' : 'temuan',
-                                                ($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->getPageName() =>
-                                                    ($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->currentPage() - 1,
-                                            ]) }}"
-                                                hx-get="{{ route('home', [
-                                                    ...request()->except(($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->getPageName()),
-                                                    'tab' => $tab === 'hilang' ? 'hilang' : 'temuan',
-                                                    ($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->getPageName() =>
-                                                        ($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->currentPage() - 1,
-                                                ]) }}"
+                                        @if ($prevUrl)
+                                            <a href="{{ $prevUrl }}" hx-get="{{ $prevUrl }}"
                                                 class="inline-flex h-10 items-center justify-center gap-1 rounded-xl border border-[#d7dde7] bg-white px-4 text-xs font-medium text-ink transition duration-150 hover:-translate-y-0.5 hover:border-ink-navy hover:bg-[#f7f8fb] hover:text-ink-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-navy/30">&lsaquo;
                                                 Prev</a>
                                         @endif
 
-                                        @if (min(
-                                                ($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->currentPage(),
-                                                max(1, ($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->lastPage() - 5 + 1)) > 1)
+                                        @if ($startPage > 1)
                                             <span
                                                 class="inline-flex h-10 select-none items-center justify-center px-1.5 text-xs font-semibold text-ink-muted"
                                                 aria-hidden="true">&hellip;</span>
                                         @endif
 
-                                        @for ($p = min(($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->currentPage(), max(1, ($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->lastPage() - 5 + 1)); $p <= min(($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->lastPage(), min(($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->currentPage(), max(1, ($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->lastPage() - 5 + 1)) + 5 - 1); $p++)
-                                            <a href="{{ route('home', [
-                                                ...request()->except(($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->getPageName()),
-                                                'tab' => $tab === 'hilang' ? 'hilang' : 'temuan',
-                                                ($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->getPageName() => $p,
-                                            ]) }}"
-                                                hx-get="{{ route('home', [
-                                                    ...request()->except(($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->getPageName()),
-                                                    'tab' => $tab === 'hilang' ? 'hilang' : 'temuan',
-                                                    ($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->getPageName() => $p,
-                                                ]) }}"
-                                                @if ($p === ($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->currentPage()) aria-current="page" @endif
-                                                class="inline-flex h-10 min-w-10 items-center justify-center rounded-xl px-3 text-xs font-semibold tabular-nums transition duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 {{ $p === ($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->currentPage() ? 'bg-brand text-white hover:bg-brand-dark focus-visible:ring-brand/40' : 'border border-[#e7ebf2] bg-white text-ink hover:border-ink-navy hover:bg-[#f7f8fb] hover:text-ink-navy focus-visible:ring-ink-navy/30' }}">
-                                                {{ $p }}
+                                        @foreach ($pages as $page)
+                                            <a href="{{ $page['url'] }}" hx-get="{{ $page['url'] }}"
+                                                @if ($page['active']) aria-current="page" @endif
+                                                class="inline-flex h-10 min-w-10 items-center justify-center rounded-xl px-3 text-xs font-semibold tabular-nums transition duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 {{ $page['active'] ? 'bg-brand text-white hover:bg-brand-dark focus-visible:ring-brand/40' : 'border border-[#e7ebf2] bg-white text-ink hover:border-ink-navy hover:bg-[#f7f8fb] hover:text-ink-navy focus-visible:ring-ink-navy/30' }}">
+                                                {{ $page['number'] }}
                                             </a>
-                                        @endfor
+                                        @endforeach
 
-                                        @if (min(
-                                                ($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->currentPage(),
-                                                max(1, ($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->lastPage() - 5 + 1)) +
-                                                5 -
-                                                1 <
-                                                ($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->lastPage())
+                                        @if ($endPage < $lastPage)
                                             <span
                                                 class="inline-flex h-10 select-none items-center justify-center px-1.5 text-xs font-semibold text-ink-muted"
                                                 aria-hidden="true">&hellip;</span>
                                         @endif
 
-                                        @if (
-                                            ($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->currentPage() <
-                                                ($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->lastPage())
-                                            <a href="{{ route('home', [
-                                                ...request()->except(($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->getPageName()),
-                                                'tab' => $tab === 'hilang' ? 'hilang' : 'temuan',
-                                                ($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->getPageName() =>
-                                                    ($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->currentPage() + 1,
-                                            ]) }}"
-                                                hx-get="{{ route('home', [
-                                                    ...request()->except(($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->getPageName()),
-                                                    'tab' => $tab === 'hilang' ? 'hilang' : 'temuan',
-                                                    ($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->getPageName() =>
-                                                        ($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->currentPage() + 1,
-                                                ]) }}"
+                                        @if ($nextUrl)
+                                            <a href="{{ $nextUrl }}" hx-get="{{ $nextUrl }}"
                                                 class="inline-flex h-10 items-center justify-center gap-1 rounded-xl border border-[#d7dde7] bg-white px-4 text-xs font-medium text-ink transition duration-150 hover:-translate-y-0.5 hover:border-ink-navy hover:bg-[#f7f8fb] hover:text-ink-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-navy/30">Next
                                                 &rsaquo;</a>
                                         @endif
@@ -398,23 +347,22 @@
                                 @endif
                             @endif
 
-                            @foreach (($tab === 'hilang' ? $laporanKehilangan : $barangTemuan) instanceof \Illuminate\Pagination\AbstractPaginator ? ($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->getCollection() : collect($tab === 'hilang' ? $laporanKehilangan : $barangTemuan)->take(3) as $item)
-                                <div id="modal-{{ $tab === 'hilang' ? 'hilang' : 'temuan' }}-{{ $item->id }}" popover
-                                    hx-boost="false"
-                                    aria-labelledby="modal-{{ $tab === 'hilang' ? 'hilang' : 'temuan' }}-{{ $item->id }}-title"
-                                    class="fi-detail-modal m-0 mt-auto max-h-[92vh] w-full max-w-full overflow-y-auto rounded-t-2xl border border-[#e7ebf2] bg-white p-0 text-left backdrop:bg-ink-deep/60 sm:m-auto sm:w-[calc(100%-2rem)] sm:rounded-2xl {{ $tab === 'hilang' ? 'sm:max-w-xl' : 'sm:max-w-2xl' }}">
+                            @foreach ($items as $item)
+                                <div id="modal-{{ $activeTab }}-{{ $item->id }}" popover hx-boost="false"
+                                    aria-labelledby="modal-{{ $activeTab }}-{{ $item->id }}-title"
+                                    class="fi-detail-modal m-0 mt-auto max-h-[92vh] w-full max-w-full overflow-y-auto rounded-t-2xl border border-[#e7ebf2] bg-white p-0 text-left backdrop:bg-ink-deep/60 sm:m-auto sm:w-[calc(100%-2rem)] sm:rounded-2xl {{ $isHilang ? 'sm:max-w-xl' : 'sm:max-w-2xl' }}">
                                     <div
                                         class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[#e7ebf2] bg-white px-5 py-4 sm:px-6">
                                         <div>
                                             <span class="text-xs font-medium text-brand-dark">
                                                 {{ $item->kategori?->nama_kategori ?? 'Umum' }}
                                             </span>
-                                            <h3 id="modal-{{ $tab === 'hilang' ? 'hilang' : 'temuan' }}-{{ $item->id }}-title"
+                                            <h3 id="modal-{{ $activeTab }}-{{ $item->id }}-title"
                                                 class="mt-0.5 text-lg font-semibold text-ink">{{ $item->nama_barang }}
                                             </h3>
                                         </div>
                                         <button type="button"
-                                            popovertarget="modal-{{ $tab === 'hilang' ? 'hilang' : 'temuan' }}-{{ $item->id }}"
+                                            popovertarget="modal-{{ $activeTab }}-{{ $item->id }}"
                                             popovertargetaction="hide"
                                             class="flex h-9 w-9 items-center justify-center rounded-lg text-ink-muted transition-colors duration-150 hover:bg-[#f3f5f8] hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-navy/30"
                                             aria-label="Tutup">
@@ -429,7 +377,7 @@
                                     <div class="p-5 sm:p-6">
                                         @if ($item->foto_barang)
                                             <div
-                                                class="mb-4 overflow-hidden rounded-xl {{ $tab === 'hilang' ? 'border border-[#e7ebf2]' : '' }} bg-[#eef1f5]">
+                                                class="mb-4 overflow-hidden rounded-xl {{ $isHilang ? 'border border-[#e7ebf2]' : '' }} bg-[#eef1f5]">
                                                 <img src="{{ asset('storage/' . $item->foto_barang) }}"
                                                     alt="{{ $item->nama_barang }}" loading="lazy" decoding="async"
                                                     class="max-h-80 w-full object-contain">
@@ -440,51 +388,49 @@
                                             class="grid grid-cols-1 gap-3 rounded-xl bg-[#f7f8fb] p-4 text-sm sm:grid-cols-2">
                                             <div>
                                                 <span class="block text-xs text-ink-muted">
-                                                    {{ $tab === 'hilang' ? 'Perkiraan lokasi hilang' : 'Lokasi ditemukan' }}
+                                                    {{ $isHilang ? 'Perkiraan lokasi hilang' : 'Lokasi ditemukan' }}
                                                 </span>
                                                 <span class="font-medium text-ink">
-                                                    {{ $tab === 'hilang' ? $item->lokasi_hilang : $item->lokasi_ditemukan }}
+                                                    {{ $isHilang ? $item->lokasi_hilang : $item->lokasi_ditemukan }}
                                                 </span>
                                             </div>
                                             <div>
                                                 <span class="block text-xs text-ink-muted">
-                                                    {{ $tab === 'hilang' ? 'Tanggal hilang' : 'Tanggal ditemukan' }}
+                                                    {{ $isHilang ? 'Tanggal hilang' : 'Tanggal ditemukan' }}
                                                 </span>
                                                 <span class="font-medium tabular-nums text-ink">
-                                                    {{ ($tab === 'hilang' ? $item->tanggal_hilang : $item->tanggal_ditemukan)->format('d M Y') }}
+                                                    {{ ($isHilang ? $item->tanggal_hilang : $item->tanggal_ditemukan)->format('d M Y') }}
                                                 </span>
                                             </div>
                                             <div class="sm:col-span-2">
                                                 <span class="block text-xs text-ink-muted">
-                                                    {{ $tab === 'hilang' ? 'Pelapor' : 'Lokasi penyimpanan' }}
+                                                    {{ $isHilang ? 'Pelapor' : 'Lokasi penyimpanan' }}
                                                 </span>
-                                                <span
-                                                    class="font-medium {{ $tab === 'hilang' ? 'text-ink' : 'text-ink-navy' }}">
-                                                    {{ $tab === 'hilang' ? $item->pengguna?->nama ?? '-' : 'Pos Keamanan Universitas Jember' }}
+                                                <span class="font-medium {{ $isHilang ? 'text-ink' : 'text-ink-navy' }}">
+                                                    {{ $isHilang ? $item->pengguna?->nama ?? '-' : 'Pos Keamanan Universitas Jember' }}
                                                 </span>
                                             </div>
                                         </div>
 
                                         <div class="mt-4">
                                             <h4 class="text-xs font-medium text-ink-muted">
-                                                {{ $tab === 'hilang' ? 'Deskripsi dan ciri-ciri' : 'Deskripsi barang' }}
+                                                {{ $isHilang ? 'Deskripsi dan ciri-ciri' : 'Deskripsi barang' }}
                                             </h4>
                                             <p class="mt-1.5 text-sm leading-7 text-[#3d4b60]">
                                                 {!! nl2br(e(trim($item->deskripsi))) !!}
                                             </p>
                                         </div>
 
-                                        @if ($tab === 'hilang')
+                                        @if ($isHilang)
                                             <div
                                                 class="mt-6 flex flex-col gap-2 border-t border-[#e7ebf2] pt-4 sm:flex-row sm:justify-end">
                                                 <button type="button"
-                                                    popovertarget="modal-{{ $tab === 'hilang' ? 'hilang' : 'temuan' }}-{{ $item->id }}"
+                                                    popovertarget="modal-{{ $activeTab }}-{{ $item->id }}"
                                                     popovertargetaction="hide"
                                                     class="inline-flex items-center justify-center gap-2 rounded-xl border border-[#d7dde7] bg-white px-5 py-2.5 text-sm font-medium leading-tight text-ink transition duration-150 hover:-translate-y-0.5 hover:border-ink-navy hover:bg-[#f7f8fb] hover:text-ink-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-navy/30 focus-visible:ring-offset-2 active:translate-y-0 active:scale-[0.98]">Tutup</button>
 
-                                                @if ($item->pengguna?->no_hp)
-                                                    <a href="https://wa.me/{{ preg_replace('/^0/', '62', preg_replace('/\D/', '', $item->pengguna->no_hp)) }}?text={{ urlencode('Halo ' . ($item->pengguna?->nama ?? '-') . ', saya melihat laporan kehilangan "' . $item->nama_barang . '" di FindIT UNEJ.') }}"
-                                                        target="_blank" rel="noopener"
+                                                @if ($item->wa_url)
+                                                    <a href="{{ $item->wa_url }}" target="_blank" rel="noopener"
                                                         class="inline-flex items-center justify-center gap-2 rounded-xl border border-transparent bg-[#25D366] px-5 py-2.5 text-sm font-medium leading-tight text-white transition duration-150 hover:-translate-y-0.5 hover:bg-[#1fb85a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 active:translate-y-0 active:scale-[0.98]">
                                                         <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24"
                                                             fill="currentColor" aria-hidden="true">
@@ -498,7 +444,7 @@
                                         @else
                                             <div class="mt-6 border-t border-[#e7ebf2] pt-5">
                                                 @auth
-                                                    @if (auth()->user()->role !== 'mahasiswa')
+                                                    @if ($isPetugas)
                                                         <div
                                                             class="flex flex-col gap-3 rounded-xl bg-[#f7f8fb] p-4 text-sm text-[#3d4b60] sm:flex-row sm:items-center sm:justify-between">
                                                             <span>Anda masuk sebagai petugas keamanan.</span>
@@ -520,7 +466,7 @@
                                                             <div
                                                                 class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
                                                                 <button type="button"
-                                                                    popovertarget="modal-{{ $tab === 'hilang' ? 'hilang' : 'temuan' }}-{{ $item->id }}"
+                                                                    popovertarget="modal-{{ $activeTab }}-{{ $item->id }}"
                                                                     popovertargetaction="hide"
                                                                     class="inline-flex items-center justify-center gap-2 rounded-xl border border-[#d7dde7] bg-white px-5 py-2.5 text-sm font-medium leading-tight text-ink transition duration-150 hover:-translate-y-0.5 hover:border-ink-navy hover:bg-[#f7f8fb] hover:text-ink-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-navy/30 focus-visible:ring-offset-2 active:translate-y-0 active:scale-[0.98]">Batal</button>
                                                                 <button type="submit"
@@ -562,9 +508,8 @@
                     <p class="mt-3 text-sm leading-7 text-white/85">
                         Pengambilan barang dilakukan di Pos Keamanan Utama Universitas Jember dengan identitas resmi.
                     </p>
-                    @if ($petugas?->no_hp)
-                        <a href="https://wa.me/{{ preg_replace('/^0/', '62', preg_replace('/\D/', '', $petugas->no_hp)) }}"
-                            target="_blank" rel="noopener"
+                    @if ($waPetugas)
+                        <a href="https://wa.me/{{ $waPetugas }}" target="_blank" rel="noopener"
                             class="mt-4 inline-flex text-sm font-medium text-white underline decoration-white/50 underline-offset-4 hover:decoration-white">
                             Hubungi petugas jaga
                         </a>
@@ -574,8 +519,8 @@
                     <a href="#katalog"
                         class="inline-flex items-center justify-center gap-2 rounded-full border border-transparent bg-white px-6 py-3 text-sm font-semibold leading-tight text-ink-navy transition duration-150 hover:-translate-y-0.5 hover:bg-[#f4f6f8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 active:translate-y-0 active:scale-[0.98]">Cari
                         Barang</a>
-                    @unless (auth()->check() && auth()->user()->role !== 'mahasiswa')
-                        <a href="{{ auth()->check() ? route('mahasiswa.laporan.index') : route('login') }}"
+                    @unless ($isPetugas)
+                        <a href="{{ $laporUrl }}"
                             class="inline-flex items-center justify-center gap-2 rounded-full border border-white/40 bg-transparent px-6 py-3 text-sm font-semibold leading-tight text-white transition duration-150 hover:-translate-y-0.5 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 active:translate-y-0 active:scale-[0.98]">
                             Laporkan Kehilangan
                         </a>
