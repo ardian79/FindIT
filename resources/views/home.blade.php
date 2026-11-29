@@ -10,7 +10,7 @@
         <div class="absolute inset-0 bg-linear-to-b from-ink-deep/75 via-ink-deep/65 to-ink-deep/85"></div>
 
         <div
-            class="mx-auto flex w-full max-w-290 flex-col items-center justify-center px-4 pb-20 pt-25 text-center relative z-10 sm:px-6 lg:px-8">
+            class="relative z-10 mx-auto flex w-full max-w-290 flex-col items-center justify-center px-4 pb-20 pt-25 text-center sm:px-6 lg:px-8">
             <h1
                 class="fi-hero-in fi-hero-in-1 max-w-3xl font-heading text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-[56px]">
                 Temukan Kembali Barang Berharga Anda di UNEJ
@@ -50,7 +50,7 @@
             </div>
             <div class="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
                 <article
-                    class="fi-reveal-scale fi-r1 rounded-2xl border border-[#e7ebf2] bg-[#f7f8fb] p-6 transition duration-200 hover:-translate-y-1 hover:border-[#cfd6e2] hover:bg-white hover:shadow-card sm:p-8">
+                    class="fi-reveal-scale fi-r1 min-w-0 rounded-2xl border border-[#e7ebf2] bg-[#f7f8fb] p-6 transition duration-200 hover:-translate-y-1 hover:border-[#cfd6e2] hover:bg-white hover:shadow-card sm:p-8">
                     <span
                         class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-sm font-semibold tabular-nums text-white">1</span>
                     <h3 class="mt-6 font-heading text-lg font-semibold text-ink">Laporkan kehilangan</h3>
@@ -58,7 +58,7 @@
                         khusus agar mudah dicocokkan.</p>
                 </article>
                 <article
-                    class="fi-reveal-scale fi-r2 rounded-2xl border border-[#e7ebf2] bg-[#f7f8fb] p-6 transition duration-200 hover:-translate-y-1 hover:border-[#cfd6e2] hover:bg-white hover:shadow-card sm:p-8">
+                    class="fi-reveal-scale fi-r2 min-w-0 rounded-2xl border border-[#e7ebf2] bg-[#f7f8fb] p-6 transition duration-200 hover:-translate-y-1 hover:border-[#cfd6e2] hover:bg-white hover:shadow-card sm:p-8">
                     <span
                         class="flex h-10 w-10 items-center justify-center rounded-xl bg-ink-navy text-sm font-semibold tabular-nums text-white">2</span>
                     <h3 class="mt-6 font-heading text-lg font-semibold text-ink">Cari di katalog</h3>
@@ -66,7 +66,7 @@
                         kunci serta kategori.</p>
                 </article>
                 <article
-                    class="fi-reveal-scale fi-r3 rounded-2xl border border-[#e7ebf2] bg-[#f7f8fb] p-6 transition duration-200 hover:-translate-y-1 hover:border-[#cfd6e2] hover:bg-white hover:shadow-card sm:p-8">
+                    class="fi-reveal-scale fi-r3 min-w-0 rounded-2xl border border-[#e7ebf2] bg-[#f7f8fb] p-6 transition duration-200 hover:-translate-y-1 hover:border-[#cfd6e2] hover:bg-white hover:shadow-card sm:p-8">
                     <span
                         class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-sm font-semibold tabular-nums text-white">3</span>
                     <h3 class="mt-6 font-heading text-lg font-semibold text-ink">Verifikasi dan ambil</h3>
@@ -78,14 +78,15 @@
     </section>
 
     <section class="overflow-x-clip bg-[#f5f6f8] contain-[layout_style]">
-        <div class="mx-auto grid w-full max-w-290 items-center gap-10 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-24">
+        <div
+            class="mx-auto grid w-full max-w-290 grid-cols-1 items-center gap-10 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-24">
             <div
-                class="fi-reveal-left group overflow-hidden rounded-2xl shadow-lift transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_rgba(16,42,76,0.16)]">
+                class="fi-reveal-left group min-w-0 overflow-hidden rounded-2xl shadow-lift transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_rgba(16,42,76,0.16)]">
                 <img src="{{ asset('images/campus-activity.webp') }}" alt="Ilustrasi pencarian barang FindIT" width="1200"
                     height="801" loading="lazy" decoding="async"
                     class="aspect-4/3 w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
             </div>
-            <div class="fi-reveal-right">
+            <div class="fi-reveal-right min-w-0">
                 <p class="text-xs font-semibold text-brand">Pencarian yang terarah</p>
                 <h2 class="mt-2 font-heading text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
                     Temukan barang lewat katalog yang mudah dipindai
@@ -128,8 +129,8 @@
             </div>
 
             <div
-                class="fi-reveal-scale grid overflow-hidden rounded-2xl border border-[#e7ebf2] bg-white shadow-card lg:grid-cols-[.9fr_1.1fr]">
-                <div class="flex flex-col justify-between p-6 sm:p-8">
+                class="fi-reveal-scale grid grid-cols-1 overflow-hidden rounded-2xl border border-[#e7ebf2] bg-white shadow-card lg:grid-cols-[.9fr_1.1fr]">
+                <div class="flex min-w-0 flex-col justify-between p-6 sm:p-8">
                     <div class="space-y-5">
                         <div>
                             <p class="text-xs font-medium text-ink-muted">Alamat</p>
@@ -150,23 +151,24 @@
                     </div>
 
                     <a href="https://maps.app.goo.gl/fjzb7GHBkVuGzDsK9" target="_blank" rel="noopener"
-                        class="mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-transparent bg-brand px-5 py-2.5 text-sm font-medium leading-tight text-white transition duration-150 hover:-translate-y-0.5 hover:bg-brand-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 active:translate-y-0 active:scale-[0.98]">
-                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"
-                            aria-hidden="true">
+                        class="mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-transparent bg-brand px-5 py-2.5 text-center text-sm font-medium leading-tight text-white transition duration-150 hover:-translate-y-0.5 hover:bg-brand-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 active:translate-y-0 active:scale-[0.98]">
+                        <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                            stroke-width="1.75" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
                         </svg>
-                        Lihat Lokasi di Google Maps
+                        <span>Lihat Lokasi di Google Maps</span>
                     </a>
                 </div>
 
                 <div
-                    class="min-h-75 border-t border-[#e7ebf2] bg-[#eef1f5] contain-[layout_paint] sm:min-h-90 lg:min-h-105 lg:border-l lg:border-t-0">
-                    <iframe src="https://maps.google.com/maps?q=-8.1659263,113.7144346&t=&z=17&ie=UTF8&iwloc=&output=embed"
-                        title="Peta Lokasi Pos Keamanan Utama Universitas Jember"
-                        class="h-full min-h-75 w-full border-0 sm:min-h-90 lg:min-h-105" loading="lazy"
-                        referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                    class="relative min-h-75 min-w-0 border-t border-[#e7ebf2] bg-[#eef1f5] contain-[layout_paint] sm:min-h-90 lg:min-h-105 lg:border-l lg:border-t-0">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3949.3650618667234!2d113.7144346!3d-8.1659263!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd6943505e30a6d%3A0x4a4df80f122d472f!2sFakultas%20Ilmu%20Komputer%20Universitas%20Jember!5e0!3m2!1sid!2sid!4v1795932449890!5m2!1sid!2sid"
+                        title="Peta Lokasi Fakultas Ilmu Komputer Universitas Jember" allowfullscreen="" loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        class="absolute inset-0 h-full w-full border-0"></iframe>
                 </div>
             </div>
         </div>
@@ -195,13 +197,13 @@
                             <a href="{{ $temuanUrl }}" hx-get="{{ $temuanUrl }}" hx-target="#catalog-content"
                                 hx-select="#catalog-content-body" hx-swap="innerHTML show:none focus-scroll:false"
                                 hx-push-url="true" data-catalog-tab="temuan"
-                                class="relative z-1 flex-1 rounded-full px-4 py-2 text-center text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-navy/40 {{ $isHilang ? 'text-ink-navy' : 'text-white' }}">
+                                class="relative z-1 flex-1 rounded-full px-3 py-2 text-center text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-navy/40 sm:px-4 {{ $isHilang ? 'text-ink-navy' : 'text-white' }}">
                                 Barang Temuan
                             </a>
                             <a href="{{ $hilangUrl }}" hx-get="{{ $hilangUrl }}" hx-target="#catalog-content"
                                 hx-select="#catalog-content-body" hx-swap="innerHTML show:none focus-scroll:false"
                                 hx-push-url="true" data-catalog-tab="hilang"
-                                class="relative z-1 flex-1 rounded-full px-4 py-2 text-center text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-navy/40 {{ $isHilang ? 'text-white' : 'text-ink-navy' }}">
+                                class="relative z-1 flex-1 rounded-full px-3 py-2 text-center text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-navy/40 sm:px-4 {{ $isHilang ? 'text-white' : 'text-ink-navy' }}">
                                 Barang Hilang
                             </a>
                         </div>
@@ -211,7 +213,7 @@
                             hx-swap="innerHTML show:none focus-scroll:false" hx-push-url="true"
                             class="mt-4 flex flex-col gap-3 lg:flex-row">
                             <input type="hidden" name="tab" value="{{ $activeTab }}">
-                            <div class="relative flex-1">
+                            <div class="relative min-w-0 flex-1">
                                 <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
                                     fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"
                                     aria-hidden="true">
@@ -249,7 +251,7 @@
                         <div id="catalog-results-body">
                             @if ($items->isEmpty())
                                 <div
-                                    class="mt-6 rounded-2xl border border-dashed border-[#d7dde7] bg-white p-14 text-center">
+                                    class="mt-6 rounded-2xl border border-dashed border-[#d7dde7] bg-white p-10 text-center sm:p-14">
                                     <h3 class="text-base font-semibold text-ink">
                                         {{ $isHilang ? 'Belum ada laporan barang hilang yang sesuai' : 'Belum ada barang temuan yang sesuai' }}
                                     </h3>
@@ -258,10 +260,10 @@
                                     </p>
                                 </div>
                             @else
-                                <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
+                                <div class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
                                     @foreach ($items as $item)
                                         <article
-                                            class="group flex flex-col overflow-hidden rounded-2xl border border-[#e7ebf2] bg-white transition duration-200 hover:-translate-y-1 hover:border-[#cfd6e2] hover:shadow-card">
+                                            class="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[#e7ebf2] bg-white transition duration-200 hover:-translate-y-1 hover:border-[#cfd6e2] hover:shadow-card">
                                             <div
                                                 class="relative flex aspect-16/10 items-center justify-center overflow-hidden bg-[#eef1f5]">
                                                 @if ($item->foto_barang)
@@ -272,7 +274,7 @@
                                                     <span class="text-xs font-medium text-ink-muted">Tanpa foto</span>
                                                 @endif
                                                 <span
-                                                    class="absolute left-3 top-3 rounded-lg bg-white/95 px-2.5 py-1 text-xs font-medium text-ink shadow-sm">
+                                                    class="absolute left-3 top-3 max-w-[60%] truncate rounded-lg bg-white/95 px-2.5 py-1 text-xs font-medium text-ink shadow-sm">
                                                     {{ $item->kategori?->nama_kategori ?? 'Umum' }}
                                                 </span>
                                                 <span
@@ -280,8 +282,9 @@
                                                     {{ $isHilang ? 'Dicari' : 'Tersedia' }}
                                                 </span>
                                             </div>
-                                            <div class="flex flex-1 flex-col p-5">
-                                                <h3 class="text-base font-semibold text-ink">{{ $item->nama_barang }}</h3>
+                                            <div class="flex min-w-0 flex-1 flex-col p-5">
+                                                <h3 class="wrap-break-words text-base font-semibold text-ink">
+                                                    {{ $item->nama_barang }}</h3>
                                                 <div class="mt-2 space-y-1 text-xs text-ink-muted">
                                                     <p class="truncate">
                                                         {{ $isHilang ? $item->lokasi_hilang : $item->lokasi_ditemukan }}
@@ -295,7 +298,8 @@
                                                         </p>
                                                     @endif
                                                 </div>
-                                                <p class="mt-3 line-clamp-2 flex-1 text-sm leading-6 text-[#3d4b60]">
+                                                <p
+                                                    class="mt-3 line-clamp-2 flex-1 wrap-break-words text-sm leading-6 text-[#3d4b60]">
                                                     {{ $item->deskripsi }}</p>
                                                 <button type="button"
                                                     popovertarget="modal-{{ $activeTab }}-{{ $item->id }}"
@@ -353,18 +357,19 @@
                                     class="fi-detail-modal m-0 mt-auto max-h-[92vh] w-full max-w-full overflow-y-auto rounded-t-2xl border border-[#e7ebf2] bg-white p-0 text-left backdrop:bg-ink-deep/60 sm:m-auto sm:w-[calc(100%-2rem)] sm:rounded-2xl {{ $isHilang ? 'sm:max-w-xl' : 'sm:max-w-2xl' }}">
                                     <div
                                         class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[#e7ebf2] bg-white px-5 py-4 sm:px-6">
-                                        <div>
+                                        <div class="min-w-0">
                                             <span class="text-xs font-medium text-brand-dark">
                                                 {{ $item->kategori?->nama_kategori ?? 'Umum' }}
                                             </span>
                                             <h3 id="modal-{{ $activeTab }}-{{ $item->id }}-title"
-                                                class="mt-0.5 text-lg font-semibold text-ink">{{ $item->nama_barang }}
+                                                class="mt-0.5 wrap-break-words text-lg font-semibold text-ink">
+                                                {{ $item->nama_barang }}
                                             </h3>
                                         </div>
                                         <button type="button"
                                             popovertarget="modal-{{ $activeTab }}-{{ $item->id }}"
                                             popovertargetaction="hide"
-                                            class="flex h-9 w-9 items-center justify-center rounded-lg text-ink-muted transition-colors duration-150 hover:bg-[#f3f5f8] hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-navy/30"
+                                            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-ink-muted transition-colors duration-150 hover:bg-[#f3f5f8] hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-navy/30"
                                             aria-label="Tutup">
                                             <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24"
                                                 stroke="currentColor" stroke-width="1.75" aria-hidden="true">
@@ -386,15 +391,15 @@
 
                                         <div
                                             class="grid grid-cols-1 gap-3 rounded-xl bg-[#f7f8fb] p-4 text-sm sm:grid-cols-2">
-                                            <div>
+                                            <div class="min-w-0">
                                                 <span class="block text-xs text-ink-muted">
                                                     {{ $isHilang ? 'Perkiraan lokasi hilang' : 'Lokasi ditemukan' }}
                                                 </span>
-                                                <span class="font-medium text-ink">
+                                                <span class="wrap-break-words font-medium text-ink">
                                                     {{ $isHilang ? $item->lokasi_hilang : $item->lokasi_ditemukan }}
                                                 </span>
                                             </div>
-                                            <div>
+                                            <div class="min-w-0">
                                                 <span class="block text-xs text-ink-muted">
                                                     {{ $isHilang ? 'Tanggal hilang' : 'Tanggal ditemukan' }}
                                                 </span>
@@ -402,11 +407,12 @@
                                                     {{ ($isHilang ? $item->tanggal_hilang : $item->tanggal_ditemukan)->format('d M Y') }}
                                                 </span>
                                             </div>
-                                            <div class="sm:col-span-2">
+                                            <div class="min-w-0 sm:col-span-2">
                                                 <span class="block text-xs text-ink-muted">
                                                     {{ $isHilang ? 'Pelapor' : 'Lokasi penyimpanan' }}
                                                 </span>
-                                                <span class="font-medium {{ $isHilang ? 'text-ink' : 'text-ink-navy' }}">
+                                                <span
+                                                    class="wrap-break-words font-medium {{ $isHilang ? 'text-ink' : 'text-ink-navy' }}">
                                                     {{ $isHilang ? $item->pengguna?->nama ?? '-' : 'Pos Keamanan Universitas Jember' }}
                                                 </span>
                                             </div>
@@ -416,7 +422,7 @@
                                             <h4 class="text-xs font-medium text-ink-muted">
                                                 {{ $isHilang ? 'Deskripsi dan ciri-ciri' : 'Deskripsi barang' }}
                                             </h4>
-                                            <p class="mt-1.5 text-sm leading-7 text-[#3d4b60]">
+                                            <p class="mt-1.5 wrap-break-words text-sm leading-7 text-[#3d4b60]">
                                                 {!! nl2br(e(trim($item->deskripsi))) !!}
                                             </p>
                                         </div>
@@ -499,8 +505,8 @@
     <section class="mx-auto w-full max-w-290 px-4 pb-4 sm:px-6 lg:px-8">
         <div
             class="fi-reveal-scale overflow-hidden rounded-2xl bg-brand px-6 py-10 text-white shadow-card sm:px-10 lg:px-12">
-            <div class="grid items-center gap-8 lg:grid-cols-[1fr_auto]">
-                <div>
+            <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-[1fr_auto]">
+                <div class="min-w-0">
                     <p class="text-xs font-medium text-white/80">Pos Keamanan Utama UNEJ</p>
                     <h2 class="mt-2 font-heading text-2xl font-semibold leading-tight sm:text-3xl">
                         Mulai cari, atau laporkan barang yang hilang hari ini
