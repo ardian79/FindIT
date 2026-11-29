@@ -10,7 +10,7 @@
         <div class="absolute inset-0 bg-linear-to-b from-ink-deep/75 via-ink-deep/65 to-ink-deep/85"></div>
 
         <div
-            class="relative z-10 mx-auto flex w-full max-w-290 flex-col items-center justify-center px-4 pb-20 pt-25 text-center sm:px-6 lg:px-8">
+            class="relative z-10 mx-auto flex w-full max-w-290 flex-col items-center justify-center px-4 pb-20 pt-25 text-center sm:px-6 md:px-8">
             <h1
                 class="fi-hero-in fi-hero-in-1 max-w-3xl font-heading text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-[56px]">
                 Temukan Kembali Barang Berharga Anda di UNEJ
@@ -37,8 +37,8 @@
         </div>
     </section>
 
-    <section id="cara-kerja" class="scroll-mt-24 bg-white py-20 contain-[layout_style] lg:py-24">
-        <div class="mx-auto w-full max-w-290 px-4 sm:px-6 lg:px-8">
+    <section id="cara-kerja" class="scroll-mt-24 bg-white py-14 contain-[layout_style] md:py-16 lg:py-24">
+        <div class="mx-auto w-full max-w-290 px-4 sm:px-6 md:px-8">
             <div class="fi-reveal mx-auto max-w-2xl text-center">
                 <p class="text-xs font-semibold text-brand">Cara kerja</p>
                 <h2 class="mt-2 font-heading text-2xl font-semibold tracking-tight text-ink sm:text-3xl lg:text-4xl">
@@ -50,7 +50,7 @@
             </div>
             <div class="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
                 <article
-                    class="fi-reveal-scale fi-r1 min-w-0 rounded-2xl border border-[#e7ebf2] bg-[#f7f8fb] p-6 transition duration-200 hover:-translate-y-1 hover:border-[#cfd6e2] hover:bg-white hover:shadow-card sm:p-8">
+                    class="fi-reveal-scale fi-r1 min-w-0 rounded-2xl border border-[#e7ebf2] bg-[#f7f8fb] p-6 transition duration-200 hover:-translate-y-1 hover:border-[#cfd6e2] hover:bg-white hover:shadow-card lg:p-8">
                     <span
                         class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-sm font-semibold tabular-nums text-white">1</span>
                     <h3 class="mt-6 font-heading text-lg font-semibold text-ink">Laporkan kehilangan</h3>
@@ -58,7 +58,7 @@
                         khusus agar mudah dicocokkan.</p>
                 </article>
                 <article
-                    class="fi-reveal-scale fi-r2 min-w-0 rounded-2xl border border-[#e7ebf2] bg-[#f7f8fb] p-6 transition duration-200 hover:-translate-y-1 hover:border-[#cfd6e2] hover:bg-white hover:shadow-card sm:p-8">
+                    class="fi-reveal-scale fi-r2 min-w-0 rounded-2xl border border-[#e7ebf2] bg-[#f7f8fb] p-6 transition duration-200 hover:-translate-y-1 hover:border-[#cfd6e2] hover:bg-white hover:shadow-card lg:p-8">
                     <span
                         class="flex h-10 w-10 items-center justify-center rounded-xl bg-ink-navy text-sm font-semibold tabular-nums text-white">2</span>
                     <h3 class="mt-6 font-heading text-lg font-semibold text-ink">Cari di katalog</h3>
@@ -66,7 +66,7 @@
                         kunci serta kategori.</p>
                 </article>
                 <article
-                    class="fi-reveal-scale fi-r3 min-w-0 rounded-2xl border border-[#e7ebf2] bg-[#f7f8fb] p-6 transition duration-200 hover:-translate-y-1 hover:border-[#cfd6e2] hover:bg-white hover:shadow-card sm:p-8">
+                    class="fi-reveal-scale fi-r3 min-w-0 rounded-2xl border border-[#e7ebf2] bg-[#f7f8fb] p-6 transition duration-200 hover:-translate-y-1 hover:border-[#cfd6e2] hover:bg-white hover:shadow-card lg:p-8">
                     <span
                         class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-sm font-semibold tabular-nums text-white">3</span>
                     <h3 class="mt-6 font-heading text-lg font-semibold text-ink">Verifikasi dan ambil</h3>
@@ -79,7 +79,7 @@
 
     <section class="overflow-x-clip bg-[#f5f6f8] contain-[layout_style]">
         <div
-            class="mx-auto grid w-full max-w-290 grid-cols-1 items-center gap-10 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-24">
+            class="mx-auto grid w-full max-w-290 grid-cols-1 items-center gap-10 px-4 py-14 sm:px-6 md:px-8 md:py-16 lg:grid-cols-2 lg:py-24">
             <div
                 class="fi-reveal-left group min-w-0 overflow-hidden rounded-2xl shadow-lift transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_rgba(16,42,76,0.16)]">
                 <img src="{{ asset('images/campus-activity.webp') }}" alt="Ilustrasi pencarian barang FindIT" width="1200"
@@ -116,8 +116,8 @@
         </div>
     </section>
 
-    <section id="lokasi" class="scroll-mt-24 overflow-x-clip bg-white py-20 contain-[layout_style] lg:py-24">
-        <div class="mx-auto w-full max-w-290 px-4 sm:px-6 lg:px-8">
+    <section id="lokasi" class="scroll-mt-24 overflow-x-clip bg-white py-14 contain-[layout_style] md:py-16 lg:py-24">
+        <div class="mx-auto w-full max-w-290 px-4 sm:px-6 md:px-8">
             <div class="fi-reveal mx-auto mb-8 max-w-2xl text-center">
                 <p class="text-xs font-semibold text-brand">Lokasi layanan</p>
                 <h2 class="mt-2 font-heading text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
@@ -174,8 +174,8 @@
         </div>
     </section>
 
-    <section id="katalog" class="scroll-mt-24 bg-[#f5f6f8] py-20 contain-[layout_style] lg:py-24">
-        <div class="mx-auto w-full max-w-290 px-4 sm:px-6 lg:px-8">
+    <section id="katalog" class="scroll-mt-24 bg-[#f5f6f8] py-14 contain-[layout_style] md:py-16 lg:py-24">
+        <div class="mx-auto w-full max-w-290 px-4 sm:px-6 md:px-8">
             <div class="fi-reveal mx-auto mb-8 max-w-2xl text-center">
                 <p class="text-xs font-semibold text-brand">Katalog</p>
                 <h2 class="mt-2 font-heading text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
@@ -260,7 +260,7 @@
                                     </p>
                                 </div>
                             @else
-                                <div class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                                <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:gap-5">
                                     @foreach ($items as $item)
                                         <article
                                             class="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[#e7ebf2] bg-white transition duration-200 hover:-translate-y-1 hover:border-[#cfd6e2] hover:shadow-card">
@@ -282,7 +282,7 @@
                                                     {{ $isHilang ? 'Dicari' : 'Tersedia' }}
                                                 </span>
                                             </div>
-                                            <div class="flex min-w-0 flex-1 flex-col p-5">
+                                            <div class="flex min-w-0 flex-1 flex-col p-4 lg:p-5">
                                                 <h3 class="wrap-break-words text-base font-semibold text-ink">
                                                     {{ $item->nama_barang }}</h3>
                                                 <div class="mt-2 space-y-1 text-xs text-ink-muted">
@@ -502,7 +502,7 @@
         </div>
     </section>
 
-    <section class="mx-auto w-full max-w-290 px-4 pb-4 sm:px-6 lg:px-8">
+    <section class="mx-auto w-full max-w-290 px-4 pb-4 sm:px-6 md:px-8">
         <div
             class="fi-reveal-scale overflow-hidden rounded-2xl bg-brand px-6 py-10 text-white shadow-card sm:px-10 lg:px-12">
             <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-[1fr_auto]">
