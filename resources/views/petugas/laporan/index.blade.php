@@ -30,8 +30,8 @@
 
         <form action="{{ route('petugas.laporan.index') }}" method="GET"
             class="rounded-2xl border border-[#e7ebf2] bg-white p-4 print:hidden">
-            <div class="flex flex-wrap items-end gap-3">
-                <div class="min-w-42.5 flex-[1.2_1_170px]">
+            <div class="grid grid-cols-2 items-end gap-3 lg:flex lg:flex-wrap">
+                <div class="col-span-2 min-w-0 lg:min-w-42.5 lg:flex-[1.2_1_170px]">
                     <label for="jenis" class="mb-1 block text-xs font-medium text-ink-muted">Jenis Laporan</label>
                     <select id="jenis" name="jenis"
                         class="h-10.5 w-full rounded-xl border border-[#d7dde7] bg-white px-3 text-sm text-ink outline-none transition-colors duration-150 focus:border-ink-navy focus:ring-4 focus:ring-ink-navy/10">
@@ -41,20 +41,20 @@
                     </select>
                 </div>
 
-                <div class="min-w-36 flex-1">
+                <div class="min-w-0 lg:min-w-36 lg:flex-1">
                     <label for="tanggal_mulai" class="mb-1 block text-xs font-medium text-ink-muted">Dari Tanggal</label>
                     <input type="date" id="tanggal_mulai" name="tanggal_mulai" value="{{ $tanggalMulai }}"
                         class="h-10.5 w-full rounded-xl border border-[#d7dde7] bg-white px-3 text-sm text-ink outline-none transition-colors duration-150 focus:border-ink-navy focus:ring-4 focus:ring-ink-navy/10 tabular-nums">
                 </div>
 
-                <div class="min-w-36 flex-1">
+                <div class="min-w-0 lg:min-w-36 lg:flex-1">
                     <label for="tanggal_selesai" class="mb-1 block text-xs font-medium text-ink-muted">Sampai
                         Tanggal</label>
                     <input type="date" id="tanggal_selesai" name="tanggal_selesai" value="{{ $tanggalSelesai }}"
                         class="h-10.5 w-full rounded-xl border border-[#d7dde7] bg-white px-3 text-sm text-ink outline-none transition-colors duration-150 focus:border-ink-navy focus:ring-4 focus:ring-ink-navy/10 tabular-nums">
                 </div>
 
-                <div class="min-w-36 flex-1">
+                <div class="col-span-2 min-w-0 lg:min-w-36 lg:flex-1">
                     <label for="status" class="mb-1 block text-xs font-medium text-ink-muted">Status</label>
                     <select id="status" name="status"
                         class="h-10.5 w-full rounded-xl border border-[#d7dde7] bg-white px-3 text-sm text-ink outline-none transition-colors duration-150 focus:border-ink-navy focus:ring-4 focus:ring-ink-navy/10">
@@ -75,7 +75,7 @@
                     </select>
                 </div>
 
-                <div class="flex w-full shrink-0 items-center gap-2 sm:ml-auto sm:w-auto">
+                <div class="col-span-2 flex w-full shrink-0 items-center gap-2 sm:justify-end lg:ml-auto lg:w-auto">
                     <button type="submit"
                         class="inline-flex h-10.5 flex-1 items-center justify-center rounded-xl bg-brand px-5 text-sm font-medium text-white transition-colors duration-150 hover:bg-brand-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 active:scale-[0.98] sm:flex-none">Tampilkan</button>
                     <button type="button" onclick="window.print()"
