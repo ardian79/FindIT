@@ -67,8 +67,9 @@
 
                         <div class="mt-4">
                             <p class="text-xs font-medium text-ink-muted">Deskripsi petugas</p>
-                            <p class="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-[#3d4b60]">
-                                {{ $klaim->barangTemuan->deskripsi }}</p>
+                            <p class="mt-1.5 text-sm leading-relaxed text-[#3d4b60]">
+                                {!! nl2br(e(trim($klaim->barangTemuan->deskripsi))) !!}
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -103,8 +104,9 @@
                         <div>
                             <p class="text-xs font-medium text-ink-muted">Keterangan klaim mahasiswa</p>
                             <div
-                                class="mt-1.5 whitespace-pre-line rounded-xl border border-[#e7ebf2] bg-white p-4 text-sm leading-relaxed text-[#3d4b60]">
-                                {{ $klaim->keterangan_klaim }}</div>
+                                class="mt-1.5 rounded-xl border border-[#e7ebf2] bg-white p-4 text-sm leading-relaxed text-[#3d4b60]">
+                                {!! nl2br(e(trim($klaim->keterangan_klaim))) !!}
+                            </div>
                         </div>
 
                         <p class="text-xs tabular-nums text-ink-muted">Diajukan pada
@@ -255,8 +257,9 @@
                             @if ($klaim->catatan_petugas)
                                 <div>
                                     <p class="text-xs font-medium text-ink-muted">Catatan petugas</p>
-                                    <p class="mt-1 whitespace-pre-line text-sm text-[#3d4b60]">
-                                        {{ $klaim->catatan_petugas }}</p>
+                                    <p class="mt-1 text-sm text-[#3d4b60]">
+                                        {!! nl2br(e(trim($klaim->catatan_petugas))) !!}
+                                    </p>
                                 </div>
                             @endif
                         </div>
@@ -268,8 +271,9 @@
                         </div>
                         <div class="p-6">
                             <p class="text-xs font-medium text-ink-muted">Catatan petugas</p>
-                            <p class="mt-1.5 whitespace-pre-line text-sm text-[#3d4b60]">
-                                {{ $klaim->catatan_petugas ?? '-' }}</p>
+                            <p class="mt-1.5 text-sm text-[#3d4b60]">
+                                {!! nl2br(e(trim($klaim->catatan_petugas ?? '-'))) !!}
+                            </p>
                         </div>
                     </div>
                 @endif
