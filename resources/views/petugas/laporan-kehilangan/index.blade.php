@@ -63,8 +63,8 @@
         @else
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
                 @foreach ($laporan as $item)
-                    <article
-                        class="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-[#e7ebf2] bg-white transition duration-200 hover:-translate-y-1 hover:border-[#cfd6e2] hover:shadow-card">
+                    <article id="laporan-{{ $item->id }}"
+                        class="group flex h-full min-w-0 scroll-mt-24 flex-col overflow-hidden rounded-2xl border border-[#e7ebf2] bg-white transition duration-200 hover:-translate-y-1 hover:border-[#cfd6e2] hover:shadow-card">
                         <div class="relative h-40 overflow-hidden bg-[#eef1f5]">
                             @if ($item->foto_barang && is_file(public_path('storage/' . ltrim(preg_replace('#^(public/|storage/)#', '', $item->foto_barang), '/'))))
                                 <img src="{{ asset('storage/' . ltrim(preg_replace('#^(public/|storage/)#', '', $item->foto_barang), '/')) }}"

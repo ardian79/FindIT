@@ -155,7 +155,8 @@ class LaporanKehilanganController extends Controller
 
         $laporanKehilangan->update(['status' => $validated['status']]);
 
-        return back()->with('success', 'Status laporan kehilangan berhasil diperbarui.');
+        return redirect(url()->previous() . '#laporan-' . $laporanKehilangan->id)
+            ->with('success', 'Status laporan kehilangan berhasil diperbarui.');
     }
 
     public function destroyPetugas(LaporanKehilangan $laporanKehilangan)
