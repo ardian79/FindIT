@@ -17,19 +17,19 @@
 
             @if ($klaim->status === 'pending')
                 <span
-                    class="inline-flex rounded-lg px-3 py-1.5 text-xs font-medium border border-amber-200/80 bg-amber-50 text-amber-800">
+                    class="inline-flex rounded-lg border border-amber-200/80 bg-amber-50 px-3 py-1.5 text-xs font-medium text-amber-800">
                     Status: Menunggu Verifikasi
                 </span>
             @elseif ($klaim->status === 'disetujui')
-                <span class="inline-flex rounded-lg px-3 py-1.5 text-xs font-medium bg-[#e8eef6] text-ink-navy">
+                <span class="inline-flex rounded-lg bg-[#e8eef6] px-3 py-1.5 text-xs font-medium text-ink-navy">
                     Status: Disetujui · Menunggu Pengambilan
                 </span>
             @elseif ($klaim->status === 'ditolak')
-                <span class="inline-flex rounded-lg px-3 py-1.5 text-xs font-medium bg-brand-soft text-brand-dark">
+                <span class="inline-flex rounded-lg bg-brand-soft px-3 py-1.5 text-xs font-medium text-brand-dark">
                     Status: Ditolak
                 </span>
             @else
-                <span class="inline-flex rounded-lg px-3 py-1.5 text-xs font-medium bg-ink-navy text-white">
+                <span class="inline-flex rounded-lg bg-ink-navy px-3 py-1.5 text-xs font-medium text-white">
                     Status: Selesai Diserahkan
                 </span>
             @endif
@@ -88,7 +88,7 @@
                                 </p>
                             </div>
                             @if ($klaim->pengguna?->no_hp)
-                                <a href="https://wa.me/{{ preg_replace('/^0/', '62', preg_replace('/\D/', '', $klaim->pengguna->no_hp)) }}?text={{ urlencode('Halo ' . $klaim->pengguna->nama . ', saya petugas Pos Keamanan Utama UNEJ terkait pengajuan klaim barang "' . $klaim->barangTemuan->nama_barang . '".') }}"
+                                <a href="https://wa.me/{{ preg_replace('/^0/', '62', preg_replace('/\D/', '', $klaim->pengguna->no_hp)) }}?text={{ urlencode('Halo ' . $klaim->pengguna->nama . ', saya petugas Pos Keamanan UNEJ terkait pengajuan klaim barang "' . $klaim->barangTemuan->nama_barang . '".') }}"
                                     target="_blank" rel="noopener"
                                     class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-2.5 text-xs font-medium text-white transition-colors duration-150 hover:bg-[#1fb85a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2">
                                     <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"
@@ -117,6 +117,10 @@
 
             <div class="space-y-6 lg:col-span-5">
                 @if ($klaim->status === 'pending')
+                    @php
+                        $defaultCatatanSetujui =
+                            'Klaim disetujui. Silakan ambil barang di Pos Keamanan UNEJ (Jl. Kalimantan No. 37, Kampus Tegal Boto) pada jam operasional Senin - Jumat, 08.00 - 16.00 WIB dengan membawa KTM asli atau kartu identitas resmi.';
+                    @endphp
                     <div class="overflow-hidden rounded-2xl border border-[#e7ebf2] bg-white">
                         <div class="border-b border-[#e7ebf2] bg-[#f7f8fb] px-6 py-4">
                             <h2 class="text-base font-semibold text-ink">Setujui Pengajuan Klaim</h2>
@@ -129,13 +133,14 @@
                             @method('PATCH')
                             <div>
                                 <label for="catatan_setujui" class="mb-1.5 block text-sm font-medium text-ink">Catatan
-                                    Petugas (Opsional)</label>
-                                <textarea id="catatan_setujui" name="catatan_petugas" rows="3"
-                                    placeholder="Contoh: Ciri barang sesuai. Silakan ambil di Pos Keamanan Utama dengan membawa KTM asli."
-                                    class="w-full rounded-xl border border-[#d7dde7] bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition-colors duration-150 focus:border-ink-navy focus:ring-4 focus:ring-ink-navy/10">{{ old('catatan_petugas') }}</textarea>
+                                    Petugas</label>
+                                <textarea id="catatan_setujui" name="catatan_petugas" rows="4"
+                                    class="w-full rounded-xl border border-[#d7dde7] bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition-colors duration-150 focus:border-ink-navy focus:ring-4 focus:ring-ink-navy/10">{{ old('catatan_petugas', $defaultCatatanSetujui) }}</textarea>
+                                <p class="mt-1 text-xs text-ink-muted">Template bawaan dapat diubah sesuai kebutuhan sebelum
+                                    menyetujui klaim.</p>
                             </div>
                             <button type="button" popovertarget="confirm-setujui"
-                                class="w-full rounded-xl px-4 py-2.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 active:scale-[0.98] bg-ink-navy text-white hover:bg-ink-deep focus-visible:ring-ink-navy">Setujui
+                                class="w-full rounded-xl bg-ink-navy px-4 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-ink-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-navy focus-visible:ring-offset-2 active:scale-[0.98]">Setujui
                                 Klaim</button>
                             <div id="confirm-setujui" popover
                                 class="m-auto w-[calc(100%-2rem)] max-w-sm rounded-2xl border border-[#e7ebf2] bg-white p-6 text-left backdrop:bg-ink-deep/60">
@@ -156,7 +161,7 @@
                         <div class="border-b border-[#e7ebf2] bg-[#f7f8fb] px-6 py-4">
                             <h2 class="text-base font-semibold text-ink">Selesaikan &amp; Catat Serah Terima</h2>
                             <p class="mt-0.5 text-xs text-ink-muted">Unggah foto bukti serah terima saat pemilik mengambil
-                                barang di Pos Keamanan Utama UNEJ.</p>
+                                barang di Pos Keamanan UNEJ.</p>
                         </div>
                         <form action="{{ route('petugas.verifikasi-klaim.selesai', $klaim) }}" method="POST"
                             enctype="multipart/form-data" class="space-y-4 p-6">
@@ -172,14 +177,13 @@
                             </div>
                             <div>
                                 <label for="catatan_selesai" class="mb-1.5 block text-sm font-medium text-ink">Catatan
-                                    Serah
-                                    Terima (Opsional)</label>
+                                    Serah Terima (Opsional)</label>
                                 <textarea id="catatan_selesai" name="catatan_petugas" rows="3"
                                     placeholder="Contoh: Barang diserahkan langsung setelah verifikasi KTM."
                                     class="w-full rounded-xl border border-[#d7dde7] bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition-colors duration-150 focus:border-ink-navy focus:ring-4 focus:ring-ink-navy/10">{{ old('catatan_petugas', $klaim->catatan_petugas) }}</textarea>
                             </div>
                             <button type="button" popovertarget="confirm-selesai"
-                                class="w-full rounded-xl px-4 py-2.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 active:scale-[0.98] bg-ink-navy text-white hover:bg-ink-deep focus-visible:ring-ink-navy">Simpan
+                                class="w-full rounded-xl bg-ink-navy px-4 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-ink-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-navy focus-visible:ring-offset-2 active:scale-[0.98]">Simpan
                                 Serah Terima &amp; Selesaikan</button>
                             <div id="confirm-selesai" popover
                                 class="m-auto w-[calc(100%-2rem)] max-w-sm rounded-2xl border border-[#e7ebf2] bg-white p-6 text-left backdrop:bg-ink-deep/60">
@@ -216,10 +220,10 @@
                                     class="mb-1.5 block text-sm font-medium text-ink">{{ $klaim->status === 'pending' ? 'Alasan Penolakan' : 'Alasan Pembatalan' }}</label>
                                 <textarea id="catatan_tolak" name="catatan_petugas" rows="{{ $klaim->status === 'pending' ? 3 : 2 }}" required
                                     placeholder="{{ $klaim->status === 'pending' ? 'Tuliskan alasan penolakan klaim' : 'Tuliskan alasan pembatalan' }}"
-                                    class="w-full rounded-xl border border-[#d7dde7] bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition-colors duration-150 focus:ring-4 focus:border-brand focus:ring-brand/10"></textarea>
+                                    class="w-full rounded-xl border border-[#d7dde7] bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition-colors duration-150 focus:border-brand focus:ring-4 focus:ring-brand/10"></textarea>
                             </div>
                             <button type="button" popovertarget="confirm-tolak"
-                                class="w-full rounded-xl px-4 py-2.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 active:scale-[0.98] border border-[#f3c3c0] bg-white text-[#b42318] hover:border-brand hover:bg-[#fef3f2] focus-visible:ring-brand">
+                                class="w-full rounded-xl border border-[#f3c3c0] bg-white px-4 py-2.5 text-sm font-medium text-[#b42318] transition-colors duration-150 hover:border-brand hover:bg-[#fef3f2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 active:scale-[0.98]">
                                 {{ $klaim->status === 'pending' ? 'Tolak Klaim' : 'Batalkan & Tolak Klaim' }}
                             </button>
                             <div id="confirm-tolak" popover

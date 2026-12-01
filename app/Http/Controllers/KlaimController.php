@@ -49,6 +49,22 @@ class KlaimController extends Controller
             ->with('success', 'Pengajuan klaim berhasil dikirim. Silakan tunggu verifikasi petugas.');
     }
 
+    public function destroyMahasiswa(Klaim $klaim)
+    {
+        if ($klaim->pengguna_id !== Auth::id()) {
+            abort(403);
+        }
+
+        if ($klaim->status !== 'pending') {
+            return back()->with('error', 'Hanya klaim berstatus menunggu verifikasi yang dapat dibatalkan.');
+        }
+
+        $klaim->delete();
+
+        return redirect()->route('mahasiswa.klaim.index')
+            ->with('success', 'Pengajuan klaim berhasil dibatalkan.');
+    }
+
     public function indexPetugas(Request $request)
     {
         $query = Klaim::with(['barangTemuan.kategori', 'pengguna']);

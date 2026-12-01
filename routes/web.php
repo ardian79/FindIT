@@ -36,6 +36,7 @@ Route::prefix('mahasiswa')->name('mahasiswa.')->middleware(['auth', 'role:mahasi
 
     Route::get('/klaim', [KlaimController::class, 'indexMahasiswa'])->name('klaim.index');
     Route::post('/klaim/{barangTemuan}', [KlaimController::class, 'store'])->name('klaim.store');
+    Route::delete('/klaim/{klaim}', [KlaimController::class, 'destroyMahasiswa'])->name('klaim.destroy');
 });
 
 Route::prefix('petugas')->name('petugas.')->middleware(['auth', 'role:petugas'])->group(function () {
