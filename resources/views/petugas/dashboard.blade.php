@@ -8,7 +8,7 @@
         <div
             class="flex flex-col gap-4 rounded-2xl border border-[#e7ebf2] bg-white p-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
-                <p class="text-xs font-medium text-ink-muted">Pos Keamanan Utama UNEJ · {{ now()->format('d M Y') }}</p>
+                <p class="text-xs font-medium text-ink-muted">Pos Keamanan UNEJ · {{ now()->format('d M Y') }}</p>
                 <h2 class="mt-1 text-xl font-semibold tracking-tight text-ink">Ringkasan Operasional</h2>
             </div>
             <div class="flex flex-wrap gap-2">

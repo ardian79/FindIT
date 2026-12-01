@@ -507,12 +507,12 @@
             class="fi-reveal-scale overflow-hidden rounded-2xl bg-brand px-6 py-10 text-white shadow-card sm:px-10 lg:px-12">
             <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-[1fr_auto]">
                 <div class="min-w-0">
-                    <p class="text-xs font-medium text-white/80">Pos Keamanan Utama UNEJ</p>
+                    <p class="text-xs font-medium text-white/80">Pos Keamanan UNEJ</p>
                     <h2 class="mt-2 font-heading text-2xl font-semibold leading-tight sm:text-3xl">
                         Mulai cari, atau laporkan barang yang hilang hari ini
                     </h2>
                     <p class="mt-3 text-sm leading-7 text-white/85">
-                        Pengambilan barang dilakukan di Pos Keamanan Utama Universitas Jember dengan identitas resmi.
+                        Pengambilan barang dilakukan di Pos Keamanan Universitas Jember dengan identitas resmi.
                     </p>
                     @if ($waPetugas)
                         <a href="https://wa.me/{{ $waPetugas }}" target="_blank" rel="noopener"
