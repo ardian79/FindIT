@@ -15,7 +15,7 @@ class LaporanKehilanganController extends Controller
         $laporan = LaporanKehilangan::with('kategori')
             ->where('pengguna_id', Auth::id())
             ->latest()
-            ->paginate(10);
+            ->get();
 
         $kategori = Kategori::orderBy('nama_kategori')->get();
 

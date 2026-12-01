@@ -135,7 +135,6 @@
                 </div>
             </div>
 
-            <div class="mt-6">{{ $laporan->links() }}</div>
         @endif
     </div>
 
