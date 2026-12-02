@@ -29,7 +29,7 @@ class RoleMiddleware
         }
 
         if (!in_array(Auth::user()->role, $roles)) {
-            abort(403, 'Anda tidak memiliki izin untuk mengakses halaman ini.');
+            abort(403, 'Anda tidak memiliki izin akses.');
         }
 
         return $next($request);
