@@ -130,7 +130,7 @@
                                 @if ($jenis === 'barang_temuan')
                                     <th scope="col" class="whitespace-nowrap px-4 py-3">Nama Barang</th>
                                     <th scope="col" class="whitespace-nowrap px-4 py-3 text-center">Kategori</th>
-                                    <th scope="col" class="whitespace-nowrap px-4 py-3">Lokasi Ditemukan</th>
+                                    <th scope="col" class="whitespace-nowrap px-4 py-3  ">Lokasi Ditemukan</th>
                                     <th scope="col" class="whitespace-nowrap px-4 py-3 text-center">Tanggal</th>
                                 @elseif ($jenis === 'laporan_kehilangan')
                                     <th scope="col" class="whitespace-nowrap px-4 py-3">Nama Barang</th>
