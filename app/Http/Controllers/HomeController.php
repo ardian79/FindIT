@@ -12,7 +12,7 @@ class HomeController extends Controller
 {
     public function index(Request $request)
     {
-        $tab =$request->get('tab', 'temuan');
+        $tab =$request->input('tab', 'temuan');
         $isHilang =$tab === 'hilang';
         $activeTab =$isHilang ? 'hilang' : 'temuan';
         $isHtmx =$request->hasHeader('HX-Request');
